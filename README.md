@@ -1,0 +1,164 @@
+# Awesome DTC Telehealth Launch 🚀
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Updated](https://img.shields.io/badge/Updated-December%202026-blue.svg)](#)
+
+**The open-source engineering blueprint, regulatory playbook, and curated stack guide for launching a Direct-to-Consumer (DTC) telehealth brand in the United States** (Weight Loss / GLP-1, Peptides, TRT, Longevity, Men's & Women's Health).
+
+> **Who is this for?** Founders, product engineers, healthcare operators, and AI coding agents building compliant cash-pay telehealth storefronts without spending 12 months stitching together fragmented EHRs, clinician networks, and pharmacy APIs.
+
+---
+
+## Table of Contents
+
+- [1. The End-to-End DTC Telehealth Architecture](#1-the-end-to-end-dtc-telehealth-architecture)
+- [2. Legal & Compliance Blueprint (US)](#2-legal--compliance-blueprint-us)
+- [3. Clinician Networks Comparison (2026)](#3-clinician-networks-comparison-2026)
+- [4. Turnkey White-Label Platforms vs. Custom Build](#4-turnkey-white-label-platforms-vs-custom-build)
+- [5. Reference Implementation (Headless SDK)](#5-reference-implementation-headless-sdk)
+- [6. Launch Checklist (Zero to First Script)](#6-launch-checklist-zero-to-first-script)
+- [7. Contributing](#7-contributing)
+
+---
+
+## 1. The End-to-End DTC Telehealth Architecture
+
+Unlike standard e-commerce, a US telehealth brand operates across two legally separated layers: **the Non-Clinical Commercial Layer (MSO / Brand)** and **the Clinical Care Layer (PC / Clinicians)**.
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    COMMERCIAL LAYER (Your Brand / MSO)                  │
+│                                                                         │
+│  [1. Storefront & Calculators] ──▶ [2. Adaptive Medical Intake]         │
+│       (Custom Domain, BMI)              (HIPAA-Compliant PHI Capture)   │
+│                                                 │                       │
+│  [6. Retention & Auto-Refills] ◀── [5. Subscription Billing]            │
+│       (Dose Titration, Check-ins)       (Auth on Submit, Capture on Rx) │
+└─────────────────────────────────────────────────┼───────────────────────┘
+                                                  │ BAA / Encrypted API
+                                                  ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    CLINICAL & FULFILLMENT LAYER                         │
+│                                                                         │
+│  [3. 50-State Clinician Network] ──▶ [4. Compounding Pharmacy API]      │
+│       (Async Review / Sync Video)        (503A/503B Fill & Cold Chain)  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+```
+
+### Core Data Flow
+
+1. **Storefront & Lead Capture:** Patient lands on your domain, uses interactive health calculators (BMI, BMR, TDEE), and selects a treatment program.
+2. **Adaptive Medical Intake:** Dynamic questionnaire captures medical history, contraindications, labs, and ID verification inside a HIPAA-compliant environment.
+3. **Payment Authorization (Pre-Auth):** Card is authorized upon intake submission, **not captured** until a licensed clinician approves the prescription.
+4. **Clinician Review (Async vs. Sync):** Routed to a licensed MD, DO, or Nurse Practitioner (NP) licensed in the *patient's physical state*. Depending on state law, review happens asynchronously (~1–4 hours) or via synchronous video visit.
+5. **E-Prescribing & Pharmacy Routing:** Approved scripts route automatically via API/SureScripts to a partnered 503A/503B compounding or retail pharmacy for cold-chain fulfillment.
+6. **Automated Refills:** Recurring billing triggers check-in questionnaires every 4 weeks for dose titration before shipping the next cycle.
+
+---
+
+## 2. Legal & Compliance Blueprint (US)
+
+*Disclaimer: Engineering and operational overview based on US healthcare regulations—not formal legal advice.*
+
+### Corporate Practice of Medicine (CPOM) & MSO/PC Structure
+
+In most US states (including CA, NY, TX, IL), a standard LLC/C-Corp owned by non-physicians **cannot employ doctors or own a medical practice**.
+
+* **Standard Industry Structure:** Your company acts as a **Management Services Organization (MSO)** or Technology Vendor providing software, marketing, and non-clinical operations. A separate **Friendly Professional Corporation (PC)** owned 100% by a licensed US physician employs the clinicians.
+* **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California have tightened scrutiny on "sham" PCs where MSOs exert excessive control over clinical decisions or tie clinician pay to corporate investor returns.
+
+### Anti-Kickback, Fee-Splitting & Patient Brokering
+
+Cash-pay telehealth (no insurance/Medicare) is **not exempt** from state anti-kickback laws:
+
+* **Florida Patient Brokering Act (Fla. Stat. § 817.505):** Criminalizes paying or receiving commissions, RevShare, or per-prescription fees for patient referrals—even in 100% cash-pay models.
+* **New York Education Law § 6530(19):** Prohibits physicians from splitting fees or paying percentage-of-revenue fees for software or marketing.
+* **Compliant Billing Rule:** Clinicians must be compensated per **completed medical evaluation** (flat fee regardless of whether a prescription is approved or denied), and software/MSO fees must reflect Fair Market Value (FMV) rather than a percentage of prescription volume.
+
+### GLP-1 & Peptide Compounding Rules (Late 2026 Update)
+
+* **GLP-1s (Semaglutide / Tirzepatide):** Following the FDA's removal of tirzepatide and semaglutide from the drug shortage list and the Fifth Circuit rulings in *Outsourcing Facilities Association v. FDA* (2025–2026), bulk compounding of "essentially a copy" of commercially available GLP-1s is prohibited. Partner 503A pharmacies operate strictly under **patient-specific clinical customization** (e.g., customized dosing schedules or clinically documented formulation adjustments).
+* **Peptides (BPC-157, NAD+, Sermorelin, etc.):** Under the October 2026 HHS interim policy update, licensed pharmacies can compound specific Category 2 peptides under strict bulk-substance and testing conditions, though storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority).
+
+### HIPAA & Marketing Pixels
+
+* Any platform capturing Protected Health Information (PHI) must sign **Business Associate Agreements (BAAs)** with all downstream vendors and host databases on HIPAA-eligible infrastructure (e.g., AWS with signed BAA).
+* **Never fire raw Meta Pixel, TikTok Pixel, or Google Ads tags inside medical intake forms.** Leaks of condition-specific intake answers to ad networks are a primary target for FTC fines and class-action lawsuits.
+
+---
+
+## 3. Clinician Networks Comparison (2026)
+
+If you do not want to build your own 50-state MSO/PC from day one, you can plug into an existing clinician network via API:
+
+| Provider | Model | Coverage & Clinicians | Bring Your Own Pharmacy? | Typical Pricing & Notes |
+| --- | --- | --- | --- | --- |
+| **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; ~$15–$25+ async consult + platform/integration fees. |
+| **MD Integrations (MDI)** | API-first + white-label widgets | 50 states (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
+| **SteadyMD** | Enterprise Clinician Network API | 50 states (large MD/NP network; part of DocGo) | **Yes** (requires pharmacy audit) | Built for high-volume enterprise brands (typically 1,000+ visits/mo minimums). |
+| **OpenLoop** | Full-stack clinician & ops network | 50 states (MD, DO, NP) | Limited / Case-by-case | Heavy operational wrapper; often bundles their own stack and pharmacy network. |
+| **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (~$10–$20/consult + ~$500–$800/mo via Zivian/NP Collaborator), but requires your own MSO/PC legal setup. |
+
+---
+
+## 4. Turnkey White-Label Platforms vs. Custom Build
+
+Founders generally choose between three paths to launch:
+
+| Approach | Time to Launch | Upfront Cost | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Karpa Health, Bask Health)* | **2 – 14 days** | $0 – $2,500 | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
+| **Legacy SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 | Modular; strong clinical charting tools for traditional practices. | Dated patient UX; requires custom frontend development for high-converting DTC funnels. |
+| **Custom Build from Scratch** *(Next.js + Stripe + AWS HIPAA + MDI)* | 4 – 9 months | $50,000 – $150,000+ | Complete IP ownership and bespoke patient journeys. | Slowest time-to-market; heavy compliance, BAA, and webhook maintenance burden. |
+
+> **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines AI-assisted storefront & intake generation, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
+
+---
+
+## 5. Reference Implementation (Headless SDK)
+
+For engineering teams building custom frontends (Next.js, Astro, React Native) on top of turnkey telehealth rails, here is an example of initializing a compliant checkout and intake flow using `@turbopills/sdk`:
+
+```typescript
+import { Turbopills } from "@turbopills/sdk";
+
+// Initialize server-side client inside a HIPAA-compliant environment
+const tp = new Turbopills(process.env.TURBOPILLS_API_KEY!);
+
+async function createPatientCheckout(patientId: string, sku: string) {
+  // Creates a pre-authorized checkout session tied to the patient's intake
+  // Payment is authorized on intake submission and captured only upon MD approval
+  const session = await tp.checkout.create({
+    patient_id: patientId,
+    products: [sku], // e.g., "prod_semaglutide_025"
+    success_url: "https://yourbrand.com/portal/visit-submitted",
+  });
+
+  return session.url;
+}
+```
+
+---
+
+## 6. Launch Checklist (Zero to First Script)
+
+* [ ] **Corporate Entity:** Incorporate a US LLC or C-Corp (Delaware/Wyoming) and open a US business bank account.
+* [ ] **Clinical & Pharmacy Rails:** Choose a turnkey platform ([Turbopills](https://www.turbopills.com)) or sign BAAs with a 50-state clinician network (Beluga/MDI) and a licensed 503A/503B pharmacy.
+* [ ] **Payment Processing:** Set up high-risk/telehealth-approved merchant processing (Stripe with LegitScript certification or specialized healthcare processors like NMI/Authorize.net).
+* [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/peptide brands; typically takes 3–6 weeks).
+* [ ] **Storefront & Legal Disclosures:** Publish telehealth informed consent, privacy policy (HIPAA Notice of Privacy Practices), refund policy, and state-specific medical disclaimers.
+* [ ] **Tracking Hygiene:** Audit GTM/analytics to ensure zero PHI leaks into third-party ad pixels.
+
+---
+
+## 7. Contributing
+
+Pull requests are welcome! If you are building in US digital health and want to add:
+
+* Updated state-by-state asynchronous prescribing rules
+* Pharmacy fulfillment benchmarks (cold-chain SLAs, states excluded)
+* Payment processor & LegitScript approval tips
+
+Please open an issue or submit a PR with verifiable sources.
