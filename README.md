@@ -24,37 +24,42 @@
 
 ## 1. The End-to-End DTC Telehealth Architecture
 
-Unlike standard e-commerce, a US telehealth brand operates across two legally separated layers: **the Non-Clinical Commercial Layer (MSO / Brand)** and **the Clinical Care Layer (PC / Clinicians)**.
+Unlike standard e-commerce, a US telehealth brand operates across two legally separated layers: **the Commercial Layer (Your Brand / MSO)** and **the Clinical Care Layer (Licensed PC / Clinicians)**.
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    COMMERCIAL LAYER (Your Brand / MSO)                  │
-│                                                                         │
-│  [1. Storefront & Calculators] ──▶ [2. Adaptive Medical Intake]         │
-│       (Custom Domain, BMI)              (HIPAA-Compliant PHI Capture)   │
-│                                                 │                       │
-│  [6. Retention & Auto-Refills] ◀── [5. Subscription Billing]            │
-│       (Dose Titration, Check-ins)       (Auth on Submit, Capture on Rx) │
-└─────────────────────────────────────────────────┼───────────────────────┘
-                                                  │ BAA / Encrypted API
-                                                  ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                    CLINICAL & FULFILLMENT LAYER                         │
-│                                                                         │
-│  [3. 50-State Clinician Network] ──▶ [4. Compounding Pharmacy API]      │
-│       (Async Review / Sync Video)        (503A/503B Fill & Cold Chain)  │
-└─────────────────────────────────────────────────────────────────────────┘
+### Live Order Trace: From Click to Cold-Chain Delivery
 
+To see how data, money, and clinical decisions move without violating Corporate Practice of Medicine (CPOM) rules, follow a real-world example of a GLP-1 patient (**Jordan D., 34, California**) ordering through a DTC brand (**Acme Health**):
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Patient as Patient (California)
+    participant Brand as Brand Storefront (MSO)
+    participant Vault as HIPAA Intake & Billing
+    participant MD as 50-State Clinician (CA Licensed)
+    participant Rx as 503A Pharmacy API
+
+    Patient->>Brand: Uses BMI calculator & selects Semaglutide ($249/mo)
+    Brand->>Vault: Completes adaptive intake (BMI 31.2, no contraindications)
+    Vault-->>Patient: Card pre-authorized ($249.00 held, NOT captured)
+    Vault->>MD: Routes PHI chart via encrypted BAA webhook
+    Note over MD: Async review (~84 min SLA)<br/>Verifies CA state license & clinical fit
+    MD->>Rx: Approves & e-prescribes Semaglutide 0.25 mg (3 refills)
+    MD-->>Vault: Webhook: status = APPROVED
+    Vault-->>Vault: Captures $249.00 & starts 28-day subscription
+    Rx-->>Patient: Ships cold-chain package + pushes tracking
 ```
 
-### Core Data Flow
+### Step-by-Step Breakdown (Real Timestamps)
 
-1. **Storefront & Lead Capture:** Patient lands on your domain, uses interactive health calculators (BMI, BMR, TDEE), and selects a treatment program.
-2. **Adaptive Medical Intake:** Dynamic questionnaire captures medical history, contraindications, labs, and ID verification inside a HIPAA-compliant environment.
-3. **Payment Authorization (Pre-Auth):** Card is authorized upon intake submission, **not captured** until a licensed clinician approves the prescription.
-4. **Clinician Review (Async vs. Sync):** Routed to a licensed MD, DO, or Nurse Practitioner (NP) licensed in the *patient's physical state*. Depending on state law, review happens asynchronously (~1–4 hours) or via synchronous video visit.
-5. **E-Prescribing & Pharmacy Routing:** Approved scripts route automatically via API/SureScripts to a partnered 503A/503B compounding or retail pharmacy for cold-chain fulfillment.
-6. **Automated Refills:** Recurring billing triggers check-in questionnaires every 4 weeks for dose titration before shipping the next cycle.
+| Step | Timestamp | Layer | What Happens Under the Hood | Compliance Guardrail |
+| :--- | :--- | :--- | :--- | :--- |
+| **01. Storefront** | `Day 1 · 09:41 AM` | **Commercial (MSO)** | Jordan lands on `acmehealth.com`, checks BMI (`31.2`), and picks a monthly weight-loss plan (`$249/mo`). | No disease-cure claims; clear compounding disclosures. |
+| **02. Adaptive Intake** | `Day 1 · 09:48 AM` | **HIPAA Vault** | Answers 12 conditional clinical questions (GLP-1 history, allergies, current meds) and uploads government ID. | Zero third-party ad pixels (Meta/TikTok) fired inside PHI steps. |
+| **03. Payment Pre-Auth** | `Day 1 · 09:51 AM` | **Commercial (MSO)** | Stripe places a `$249.00` authorization hold on Jordan's card (`**** 4242`). | Funds are **never captured** before a physician approves the Rx. |
+| **04. Clinician Review** | `Day 1 · 11:15 AM` | **Clinical (PC)** | Case routes automatically to a **CA-licensed MD/NP**. Doctor reviews chart async and issues e-prescription. | Flat fee paid per evaluation—clinician pay is decoupled from approval rate. |
+| **05. Billing Capture** | `Day 1 · 11:16 AM` | **Commercial (MSO)** | `prescription.approved` webhook triggers card capture and activates the 4-week recurring billing cycle. | Automatic void/release if clinician denies eligibility. |
+| **06. Pharmacy & Refill** | `Day 2 · 09:02 AM` | **Fulfillment (503A)** | Script routes via API to partner 503A pharmacy, ships cold-chain (`Arrives Fri`), and schedules Week 4 titration check-in. | Patient-specific formulation routed directly to licensed pharmacy. |
 
 ---
 
@@ -63,27 +68,21 @@ Unlike standard e-commerce, a US telehealth brand operates across two legally se
 *Disclaimer: Engineering and operational overview based on US healthcare regulations—not formal legal advice.*
 
 ### Corporate Practice of Medicine (CPOM) & MSO/PC Structure
-
 In most US states (including CA, NY, TX, IL), a standard LLC/C-Corp owned by non-physicians **cannot employ doctors or own a medical practice**.
-
 * **Standard Industry Structure:** Your company acts as a **Management Services Organization (MSO)** or Technology Vendor providing software, marketing, and non-clinical operations. A separate **Friendly Professional Corporation (PC)** owned 100% by a licensed US physician employs the clinicians.
 * **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California have tightened scrutiny on "sham" PCs where MSOs exert excessive control over clinical decisions or tie clinician pay to corporate investor returns.
 
 ### Anti-Kickback, Fee-Splitting & Patient Brokering
-
 Cash-pay telehealth (no insurance/Medicare) is **not exempt** from state anti-kickback laws:
-
 * **Florida Patient Brokering Act (Fla. Stat. § 817.505):** Criminalizes paying or receiving commissions, RevShare, or per-prescription fees for patient referrals—even in 100% cash-pay models.
 * **New York Education Law § 6530(19):** Prohibits physicians from splitting fees or paying percentage-of-revenue fees for software or marketing.
 * **Compliant Billing Rule:** Clinicians must be compensated per **completed medical evaluation** (flat fee regardless of whether a prescription is approved or denied), and software/MSO fees must reflect Fair Market Value (FMV) rather than a percentage of prescription volume.
 
 ### GLP-1 & Peptide Compounding Rules (Late 2026 Update)
-
 * **GLP-1s (Semaglutide / Tirzepatide):** Following the FDA's removal of tirzepatide and semaglutide from the drug shortage list and the Fifth Circuit rulings in *Outsourcing Facilities Association v. FDA* (2025–2026), bulk compounding of "essentially a copy" of commercially available GLP-1s is prohibited. Partner 503A pharmacies operate strictly under **patient-specific clinical customization** (e.g., customized dosing schedules or clinically documented formulation adjustments).
 * **Peptides (BPC-157, NAD+, Sermorelin, etc.):** Under the October 2026 HHS interim policy update, licensed pharmacies can compound specific Category 2 peptides under strict bulk-substance and testing conditions, though storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority).
 
 ### HIPAA & Marketing Pixels
-
 * Any platform capturing Protected Health Information (PHI) must sign **Business Associate Agreements (BAAs)** with all downstream vendors and host databases on HIPAA-eligible infrastructure (e.g., AWS with signed BAA).
 * **Never fire raw Meta Pixel, TikTok Pixel, or Google Ads tags inside medical intake forms.** Leaks of condition-specific intake answers to ad networks are a primary target for FTC fines and class-action lawsuits.
 
@@ -94,7 +93,7 @@ Cash-pay telehealth (no insurance/Medicare) is **not exempt** from state anti-ki
 If you do not want to build your own 50-state MSO/PC from day one, you can plug into an existing clinician network via API:
 
 | Provider | Model | Coverage & Clinicians | Bring Your Own Pharmacy? | Typical Pricing & Notes |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- | :--- |
 | **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; ~$15–$25+ async consult + platform/integration fees. |
 | **MD Integrations (MDI)** | API-first + white-label widgets | 50 states (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
 | **SteadyMD** | Enterprise Clinician Network API | 50 states (large MD/NP network; part of DocGo) | **Yes** (requires pharmacy audit) | Built for high-volume enterprise brands (typically 1,000+ visits/mo minimums). |
@@ -108,12 +107,12 @@ If you do not want to build your own 50-state MSO/PC from day one, you can plug 
 Founders generally choose between three paths to launch:
 
 | Approach | Time to Launch | Upfront Cost | Pros | Cons |
-| --- | --- | --- | --- | --- |
-| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Bask Health)* | **1 – 4 weeks** | Custom / Quote-based | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
+| :--- | :--- | :--- | :--- | :--- |
+| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Karpa Health, Bask Health)* | **2 – 14 days** | $0 – $2,500 | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
 | **Legacy SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 | Modular; strong clinical charting tools for traditional practices. | Dated patient UX; requires custom frontend development for high-converting DTC funnels. |
 | **Custom Build from Scratch** *(Next.js + Stripe + AWS HIPAA + MDI)* | 4 – 9 months | $50,000 – $150,000+ | Complete IP ownership and bespoke patient journeys. | Slowest time-to-market; heavy compliance, BAA, and webhook maintenance burden. |
 
-> **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines a branded storefront, conditional-logic intake templates, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
+> **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines AI-assisted storefront & intake generation, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
 
 ---
 
@@ -144,19 +143,18 @@ async function createPatientCheckout(patientId: string, sku: string) {
 
 ## 6. Launch Checklist (Zero to First Script)
 
-* [ ] **Corporate Entity:** Incorporate a US LLC or C-Corp (Delaware/Wyoming) and open a US business bank account.
-* [ ] **Clinical & Pharmacy Rails:** Choose a turnkey platform ([Turbopills](https://www.turbopills.com)) or sign BAAs with a 50-state clinician network (Beluga/MDI) and a licensed 503A/503B pharmacy.
-* [ ] **Payment Processing:** Set up high-risk/telehealth-approved merchant processing (Stripe with LegitScript certification or specialized healthcare processors like NMI/Authorize.net).
-* [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/peptide brands; typically takes 3–6 weeks).
-* [ ] **Storefront & Legal Disclosures:** Publish telehealth informed consent, privacy policy (HIPAA Notice of Privacy Practices), refund policy, and state-specific medical disclaimers.
-* [ ] **Tracking Hygiene:** Audit GTM/analytics to ensure zero PHI leaks into third-party ad pixels.
+- [ ] **Corporate Entity:** Incorporate a US LLC or C-Corp (Delaware/Wyoming) and open a US business bank account.
+- [ ] **Clinical & Pharmacy Rails:** Choose a turnkey platform ([Turbopills](https://www.turbopills.com)) or sign BAAs with a 50-state clinician network (Beluga/MDI) and a licensed 503A/503B pharmacy.
+- [ ] **Payment Processing:** Set up high-risk/telehealth-approved merchant processing (Stripe with LegitScript certification or specialized healthcare processors like NMI/Authorize.net).
+- [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/peptide brands; typically takes 3–6 weeks).
+- [ ] **Storefront & Legal Disclosures:** Publish telehealth informed consent, privacy policy (HIPAA Notice of Privacy Practices), refund policy, and state-specific medical disclaimers.
+- [ ] **Tracking Hygiene:** Audit GTM/analytics to ensure zero PHI leaks into third-party ad pixels.
 
 ---
 
 ## 7. Contributing
 
 Pull requests are welcome! If you are building in US digital health and want to add:
-
 * Updated state-by-state asynchronous prescribing rules
 * Pharmacy fulfillment benchmarks (cold-chain SLAs, states excluded)
 * Payment processor & LegitScript approval tips
