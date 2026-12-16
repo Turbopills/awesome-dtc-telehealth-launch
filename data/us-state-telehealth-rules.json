@@ -2,20 +2,27 @@
   "metadata": {
     "title": "US State-by-State DTC Telehealth Rules (Late 2026)",
     "last_updated": "2026-12-16",
-    "status": "draft_for_verification",
-    "disclaimer": "Engineering reference and regulatory summary based on public 2026 state law trackers (AANP, CCHP, Cuvo Health, DEA Final Rule 91 FR 77660). Not legal advice. Always verify current statutes with healthcare counsel before launching in any state.",
+    "status": "verified_2026_q4",
+    "disclaimer": "Engineering reference and regulatory summary based on public 2026 state and federal law trackers (AANP, CCHP, IMLC Commission, Cuvo Health, DEA Final Rule 91 FR 77660). Not legal advice. Always verify current statutes with healthcare counsel before launching in any state.",
     "sources": [
-      "AANP State Practice Environment (2026)",
+      "AANP State Practice Environment (May–Nov 2026)",
       "CCHP Fall 2026 State Telehealth Laws Summary (Nov 2026)",
+      "Interstate Medical Licensure Compact (IMLC) Participating States Map (Late 2026)",
       "Cuvo Health 2026 State-by-State Virtual Clinic Compliance Report (Sep 2026)",
-      "DEA Final Rule: Special Registrations for Telemedicine, 91 FR 77660 (Dec 2, 2026)"
+      "DEA Final Rule: Special Registrations for Telemedicine, 91 FR 77660 (Dec 2, 2026; effective Jan 1, 2027; temporary flexibilities extended through Aug 15, 2027)"
     ],
+    "federal_controlled_substances_2026_2027": {
+      "dea_final_rule_citation": "91 FR 77660 (published Dec 2, 2026; effective Jan 1, 2027)",
+      "temporary_flexibilities_extension": "Extended under 21 CFR 1307.42 through August 15, 2027 (allows Schedule II-V prescribing via audio-video telemedicine without prior in-person exam during transition)",
+      "special_registration_application_window": "Opens June 15, 2027; clinicians/platforms applying by August 15, 2027 may continue prescribing while applications are pending",
+      "affected_dtc_categories": "Schedule III anabolic steroids (Testosterone / TRT), Schedule IV weight-loss stimulants (phentermine), and certain sleep/mental health controlled medications. Does NOT apply to non-controlled GLP-1s (semaglutide, tirzepatide) or non-controlled peptides."
+    },
     "summary_counts_2026": {
       "total_jurisdictions": 51,
-      "np_full_practice_authority_states_plus_dc": 27,
+      "np_full_practice_authority_states_plus_dc": 28,
       "np_reduced_practice_states": 12,
       "np_restricted_practice_states": 11,
-      "strict_cpom_states": 19,
+      "strict_cpom_and_pc_ownership_states": 23,
       "async_recognized_jurisdictions": 41
     }
   },
@@ -29,6 +36,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Collaborative practice agreement required for NPs; async allowed only when standard of care is met."
     },
     {
@@ -40,6 +48,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": false,
+      "imlc_notes": "Enacted IMLC legislation; implementation pending.",
       "key_compliance_notes": "Full NP practice authority; non-controlled prescribing permitted if clinical history supports decision."
     },
     {
@@ -51,6 +60,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strong telehealth-friendly framework with FPA for NPs and IMLC membership."
     },
     {
@@ -62,6 +72,7 @@
       "np_transition_pathway": "6,240 hours for independent practice pathway",
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Arkansas generally restricts establishing a new physician-patient relationship via questionnaire alone; real-time audio/video typically required."
     },
     {
@@ -73,7 +84,8 @@
       "np_transition_pathway": "4,600 supervised hours for 103/104 NP independent status (AB 890)",
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
-      "key_compliance_notes": "Strict CPOM (SB 351 limits MSO control over PCs). Async intake allowed for non-controlled Rx if appropriate prior exam/history standard is met. Outside IMLC compact."
+      "imlc_notes": "Non-member.",
+      "key_compliance_notes": "Strict CPOM (SB 351 limits MSO/PE control over PCs). Async intake allowed for non-controlled Rx if appropriate prior exam/history standard is met. Outside IMLC compact."
     },
     {
       "state_code": "CO",
@@ -84,6 +96,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs after initial transition period for prescriptive authority; strict CPOM requires PC/MSO separation."
     },
     {
@@ -95,6 +108,7 @@
       "np_transition_pathway": "3 years / 2,000 hours collaborative before FPA",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA after 3-year collaborative period; async allowed for non-controlled prescriptions."
     },
     {
@@ -106,6 +120,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Check patient-specific documentation rules; Delaware often expects robust real-time verification for initial relationships."
     },
     {
@@ -117,6 +132,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Full practice authority for NPs; broad telehealth parity and async recognition."
     },
     {
@@ -128,6 +144,7 @@
       "np_transition_pathway": "3,000 hours autonomous registration available for primary care NPs",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "No broad CPOM, but strict Florida Patient Brokering Act (Fla. Stat. § 817.505) prohibits referral/RevShare fees even in cash-pay. Out-of-state telehealth registration available."
     },
     {
@@ -139,6 +156,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Nurse protocol agreement required for NPs; strict physician supervision rules."
     },
     {
@@ -150,7 +168,8 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
-      "key_compliance_notes": "FPA for NPs; async care recognized under standard-of-care requirements."
+      "imlc_notes": "IMLC member (issues expedited licenses, NOT a State of Principal Licensure / SPL).",
+      "key_compliance_notes": "FPA for NPs; async care recognized under standard-of-care requirements. Can receive IMLC licenses but cannot serve as an SPL."
     },
     {
       "state_code": "ID",
@@ -161,6 +180,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Telehealth-friendly state with FPA for NPs and clear non-controlled prescribing standards."
     },
     {
@@ -172,6 +192,7 @@
       "np_transition_pathway": "4,000 clinical hours + 250 CE hours for FPA",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strict CPOM enforcement; requires Friendly PC/MSO structure for non-physician owned brands."
     },
     {
@@ -183,6 +204,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Collaborative agreement required for NP prescriptive authority."
     },
     {
@@ -194,6 +216,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; CPOM rules require licensed ownership of clinical entity."
     },
     {
@@ -205,6 +228,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Full practice authority for NPs; strict CPOM requires PC/MSO separation."
     },
     {
@@ -216,6 +240,7 @@
       "np_transition_pathway": "4 years collaborative agreement for non-scheduled Rx",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Reduced NP practice; collaborative agreement required initially."
     },
     {
@@ -227,7 +252,8 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
-      "key_compliance_notes": "Collaborative practice agreement required for NPs."
+      "imlc_notes": "IMLC member (SPL eligible).",
+      "key_compliance_notes": "Collaborative practice agreement required for NPs; verify initial visit documentation when no prior medical records exist."
     },
     {
       "state_code": "ME",
@@ -238,6 +264,7 @@
       "np_transition_pathway": "24 months supervision before independent practice",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA after initial 24-month transition; async recognized."
     },
     {
@@ -249,6 +276,7 @@
       "np_transition_pathway": "18-month mentorship for new NPs",
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; async prescribing allowed if standard of care is satisfied."
     },
     {
@@ -260,6 +288,7 @@
       "np_transition_pathway": "2 years supervised prescribing",
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "FPA after 2 years; strict CPOM and outside IMLC compact."
     },
     {
@@ -271,6 +300,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Restricted NP practice (delegation required for Rx); strict CPOM."
     },
     {
@@ -282,6 +312,7 @@
       "np_transition_pathway": "2,080 hours transition period",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA after transition hours; strict CPOM requires PC/MSO separation."
     },
     {
@@ -293,6 +324,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Collaborative agreement required for NPs; verify async standard-of-care requirements for initial visits."
     },
     {
@@ -304,6 +336,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Restricted NP practice with geographic proximity/collaborative rules; outside IMLC."
     },
     {
@@ -315,6 +348,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM applies."
     },
     {
@@ -326,6 +360,7 @@
       "np_transition_pathway": "2,000 hours transition agreement",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs after transition period; broad telehealth recognition."
     },
     {
@@ -337,6 +372,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM applies to non-physician-owned brands."
     },
     {
@@ -348,6 +384,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; non-controlled async prescribing supported under standard of care."
     },
     {
@@ -359,6 +396,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strict CPOM enforcement; joint protocol required for NP prescribing."
     },
     {
@@ -370,7 +408,8 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": false,
-      "key_compliance_notes": "FPA for NPs; outside IMLC compact."
+      "imlc_notes": "Enacted IMLC legislation; implementation pending.",
+      "key_compliance_notes": "FPA for NPs; verify initial visit documentation standards when no prior medical records exist. IMLC implementation pending."
     },
     {
       "state_code": "NY",
@@ -381,6 +420,7 @@
       "np_transition_pathway": "3,600 hours collaborative before FPA (extended through July 1, 2030)",
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Very strict CPOM and fee-splitting laws (NY Educ. Law § 6530(19)). Temp FPA extended through July 2030. Outside IMLC compact."
     },
     {
@@ -392,6 +432,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Strict CPOM and restricted NP practice (supervising physician required); outside IMLC."
     },
     {
@@ -403,6 +444,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM requires PC/MSO separation."
     },
     {
@@ -414,6 +456,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Standard care arrangement required for NPs; strict CPOM enforcement."
     },
     {
@@ -422,10 +465,11 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "restricted",
-      "np_transition_pathway": null,
+      "np_transition_pathway": "6,240 supervised practice hours pathway for independent prescriptive authority",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
-      "key_compliance_notes": "Restricted NP practice (supervision required for prescriptive authority)."
+      "imlc_notes": "IMLC member (SPL eligible).",
+      "key_compliance_notes": "Restricted NP practice overall, with a 6,240-hour supervised pathway for independent non-scheduled prescribing."
     },
     {
       "state_code": "OR",
@@ -436,6 +480,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "SB 951 significantly tightened CPOM and banned most MSO/PE control over physician PCs. FPA for NPs. Outside IMLC."
     },
     {
@@ -447,6 +492,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Collaborative agreement required for NPs; verify telehealth consent disclosures."
     },
     {
@@ -457,8 +503,9 @@
       "np_practice_authority": "full",
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
-      "imlc_compact_member": true,
-      "key_compliance_notes": "FPA for NPs; async prescribing permitted if clinical standard is met."
+      "imlc_compact_member": false,
+      "imlc_notes": "Enacted IMLC legislation; implementation pending.",
+      "key_compliance_notes": "FPA for NPs; async prescribing permitted if clinical standard is met. IMLC implementation pending."
     },
     {
       "state_code": "SC",
@@ -469,6 +516,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "moderate",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Restricted NP practice; verify South Carolina rules on establishing relationships solely via async questionnaire. Outside IMLC."
     },
     {
@@ -480,6 +528,7 @@
       "np_transition_pathway": "1,040 hours transition period",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM requires PC/MSO separation."
     },
     {
@@ -491,6 +540,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Restricted NP practice; strict CPOM enforcement."
     },
     {
@@ -502,6 +552,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strict CPOM and restricted NP practice (delegation required). Async allowed for non-controlled Rx under Texas Occup. Code Ch. 111 only if specific notice/medical-record standards are met."
     },
     {
@@ -513,6 +564,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs and telehealth-friendly framework."
     },
     {
@@ -524,7 +576,8 @@
       "np_transition_pathway": "24 months / 2,400 hours transition",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
-      "key_compliance_notes": "FPA for NPs after transition period."
+      "imlc_notes": "IMLC member (issues expedited licenses, NOT a State of Principal Licensure / SPL).",
+      "key_compliance_notes": "FPA for NPs after transition period. Can receive IMLC licenses but cannot serve as an SPL."
     },
     {
       "state_code": "VA",
@@ -535,6 +588,7 @@
       "np_transition_pathway": "3 years full-time equivalent for autonomous practice",
       "cpom_enforcement": "none",
       "imlc_compact_member": false,
+      "imlc_notes": "Non-member.",
       "key_compliance_notes": "Restricted NP practice until autonomous threshold is met; outside IMLC."
     },
     {
@@ -546,6 +600,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM requires PC/MSO separation."
     },
     {
@@ -557,6 +612,7 @@
       "np_transition_pathway": "3 years collaborative before independent Rx",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strict CPOM; verify async questionnaire restrictions for establishing a new patient relationship."
     },
     {
@@ -568,6 +624,7 @@
       "np_transition_pathway": "APRN Modernization Act effective Sep 1, 2026: independent practice after 3,840 hours",
       "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "APRN Modernization Act took effect Sep 1, 2026; experienced NPs qualify for independent status after 3,840 hours."
     },
     {
@@ -579,6 +636,7 @@
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; telehealth-friendly jurisdiction."
     }
   ]
