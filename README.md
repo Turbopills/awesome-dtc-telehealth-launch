@@ -109,11 +109,11 @@ Founders generally choose between three paths to launch:
 
 | Approach | Time to Launch | Upfront Cost | Pros | Cons |
 | --- | --- | --- | --- | --- |
-| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Karpa Health, Bask Health)* | **2 – 14 days** | $0 – $2,500 | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
+| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Bask Health)* | **1 – 4 weeks** | Custom / Quote-based | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
 | **Legacy SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 | Modular; strong clinical charting tools for traditional practices. | Dated patient UX; requires custom frontend development for high-converting DTC funnels. |
 | **Custom Build from Scratch** *(Next.js + Stripe + AWS HIPAA + MDI)* | 4 – 9 months | $50,000 – $150,000+ | Complete IP ownership and bespoke patient journeys. | Slowest time-to-market; heavy compliance, BAA, and webhook maintenance burden. |
 
-> **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines AI-assisted storefront & intake generation, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
+> **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines a branded storefront, conditional-logic intake templates, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
 
 ---
 
