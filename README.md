@@ -56,7 +56,7 @@ sequenceDiagram
 | Step | Timestamp | Layer | What Happens Under the Hood | Compliance Guardrail |
 | :--- | :--- | :--- | :--- | :--- |
 | **01. Storefront** | `Day 1 · 09:41 AM` | **Commercial (MSO)** | Jordan lands on `acmehealth.com`, checks BMI (`31.2`), and picks a monthly weight-loss plan (`$249/mo`). | No disease-cure claims; clear compounding disclosures. |
-| **02. Adaptive Intake** | `Day 1 · 09:48 AM` | **HIPAA Vault** | Answers 12 conditional clinical questions (GLP-1 history, allergies, current meds) and uploads government ID. | Zero third-party ad pixels (Meta/TikTok) fired inside PHI steps. |
+| **02. Adaptive Intake** | `Day 1 · 09:48 AM` | **HIPAA Vault** | Answers 12 conditional clinical questions ([GLP-1 intake checklist](templates/glp1-intake-checklist.md)) and uploads government ID. | Zero third-party ad pixels (Meta/TikTok) fired inside PHI steps. |
 | **03. Payment Pre-Auth** | `Day 1 · 09:51 AM` | **Commercial (MSO)** | Stripe places a `$249.00` authorization hold on Jordan's card (`**** 4242`). | Funds are **never captured** before a physician approves the Rx. |
 | **04. Clinician Review** | `Day 1 · 11:15 AM` | **Clinical (PC)** | Case routes automatically to a **CA-licensed MD/NP**. Doctor reviews chart async and issues e-prescription. | Flat fee paid per evaluation—clinician pay is decoupled from approval rate. |
 | **05. Billing Capture** | `Day 1 · 11:16 AM` | **Commercial (MSO)** | `prescription.approved` webhook triggers card capture and activates the 4-week recurring billing cycle. | Automatic void/release if clinician denies eligibility. |
@@ -100,6 +100,8 @@ If you do not want to build your own 50-state MSO/PC from day one, you can plug 
 | **SteadyMD** | Enterprise Clinician Network API | 50 states (MD, DO, NP, PA network; part of DocGo) | **Yes** (partner/preferred pharmacies via API/Surescripts) | Built for high-volume enterprise brands (custom enterprise pricing with minimums/commitments). |
 | **OpenLoop** | Full white-label platform + clinician network | 50 states (MD, DO, NP) | Pre-integrated partner pharmacy network (BYO not publicly advertised) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
 | **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (direct 1099 NP consults + from ~$500/mo+ via Zivian/Collaborating Docs/GuardianMD, varying by state/specialty), but requires your own MSO/PC legal setup. |
+
+> For the full 9-provider machine-readable comparison (including MyOrbitHealth, DrCare247, Collaborating Docs, GuardianMD, and Zivian Health), see [data/provider-networks.json](data/provider-networks.json).
 
 ---
 
