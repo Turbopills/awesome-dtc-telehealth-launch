@@ -6,7 +6,7 @@
 
 **The open-source engineering blueprint, regulatory playbook, and curated stack guide for launching a Direct-to-Consumer (DTC) telehealth brand in the United States** (Weight Loss / GLP-1, Peptides, TRT, Longevity, Men's & Women's Health).
 
-> **Who is this for?** Founders, product engineers, healthcare operators, and AI coding agents building compliant cash-pay telehealth storefronts without spending 12 months stitching together fragmented EHRs, clinician networks, and pharmacy APIs.
+> **Who is this for?** Founders, product engineers, healthcare operators, and AI coding agents building compliant cash-pay telehealth storefronts without spending 12 months stitching together fragmented EHRs, clinician networks, and pharmacy APIs. *(Maintained by [Turbopills](https://www.turbopills.com); cost and timeline ranges without vendor rate cards are editorial estimates.)*
 
 ---
 
@@ -71,17 +71,17 @@ sequenceDiagram
 ### Corporate Practice of Medicine (CPOM) & MSO/PC Structure
 In most US states (including CA, NY, TX, IL), a standard LLC/C-Corp owned by non-physicians **cannot employ doctors or own a medical practice**.
 * **Standard Industry Structure:** Your company acts as a **Management Services Organization (MSO)** or Technology Vendor providing software, marketing, and non-clinical operations. A separate **Friendly Professional Corporation (PC)** owned 100% by a licensed US physician employs the clinicians.
-* **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California (SB 351, effective Jan 1, 2026, restricting private equity groups and hedge funds—and MSOs they control—alongside existing `Bus. & Prof. Code §§ 2052, 2400`) have tightened scrutiny on "sham" PCs where MSOs exert excessive control over clinical decisions or tie clinician pay to corporate investor returns.
+* **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California (SB 351, effective Jan 1, 2026, Cal. Health & Safety Code § 1190 et seq.) bar private-equity and hedge-fund-backed MSOs from interfering with clinical judgment, medical records, billing/coding, clinical hiring/supervision, or patient-volume quotas, and void non-compete and non-disparagement ("gag") clauses (including commenting on PE/hedge-fund revenue-increasing strategies).
 
 ### Anti-Kickback, Fee-Splitting & Patient Brokering
 Cash-pay telehealth (no insurance/Medicare) is **not exempt** from state anti-kickback laws:
 * **Florida Patient Brokering Act (Fla. Stat. § 817.505):** Criminalizes paying or receiving commissions, RevShare, or per-prescription fees for patient referrals—even in 100% cash-pay models.
-* **New York Education Law § 6530(19):** Prohibits physicians from splitting fees or paying percentage-of-revenue fees for space, equipment, personnel, or administrative/marketing services.
+* **New York Education Law § 6530(19) & 8 NYCRR § 29.1(b)(4):** Prohibit physicians/PAs (§ 6530(19)) and Title VIII licensed professions (8 NYCRR § 29.1(b)(4)) from splitting fees or paying percentage-of-revenue fees for space, equipment, personnel, or administrative services.
 * **Compliant Billing Rule:** Clinicians must be compensated per **completed medical evaluation** (flat fee regardless of whether a prescription is approved or denied), and software/MSO fees must reflect Fair Market Value (FMV) rather than a percentage of prescription volume.
 
 ### GLP-1 & Peptide Compounding Rules (Late 2026 Update)
 * **GLP-1s (Semaglutide / Tirzepatide):** Following the FDA's removal of tirzepatide and semaglutide from the drug shortage list and the district and Fifth Circuit rulings in *Outsourcing Facilities Association v. FDA* (2025–2026), bulk compounding of "essentially a copy" of commercially available GLP-1s is prohibited. Partner 503A pharmacies operate strictly under **patient-specific clinical customization** where the prescriber documents a **significant difference** for an identified individual patient.
-* **Peptides (BPC-157, TB-500, Epitalon, Semax, KPV, MOTS-c):** Under the October 30, 2026 HHS interim enforcement discretion policy (`91 FR 68526`), licensed 503A pharmacies can compound those six specific Category 2 peptides under strict bulk-substance, CoA, and reporting conditions, though storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority). **NAD+** (503A Category 1) and **Sermorelin** (previously FDA-approved *Geref*) follow separate 503A pathways outside the October 2026 policy.
+* **Peptides (BPC-157, TB-500, Epitalon, Semax, KPV, MOTS-c):** Under the October 30, 2026 HHS **enforcement discretion** policy (`91 FR 68526`), licensed 503A pharmacies can compound these six previously Category 2 peptides (e.g., BPC-157 was removed from Category 2 in April 2026 after nomination withdrawal) under strict bulk-substance, CoA, and reporting conditions while formal 503A bulks-list rulemaking is pending—this does not add them to the 503A bulks list, and storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority). **NAD+** (503A Category 1) and **Sermorelin** (previously FDA-approved *Geref*) follow separate 503A pathways outside the October 2026 policy.
 
 ### HIPAA & Marketing Pixels
 * Any platform capturing Protected Health Information (PHI) must sign **Business Associate Agreements (BAAs)** with all downstream vendors and host databases on HIPAA-eligible infrastructure (e.g., AWS with signed BAA).
@@ -96,10 +96,10 @@ If you do not want to build your own 50-state MSO/PC from day one, you can plug 
 | Provider | Model | Coverage & Clinicians | Bring Your Own Pharmacy? | Typical Pricing & Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; flat monthly platform fee + volume-tiered per-visit fee quoted via scoping call (0% revshare). |
-| **MD Integrations (MDI)** | API-first + white-label widgets | 50 states (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
+| **MD Integrations (MDI)** | API-first + white-label widgets | 50 states + DC + Guam (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
 | **SteadyMD** | Enterprise Clinician Network API | 50 states (MD, DO, NP, PA network; part of DocGo) | **Yes** (partner/preferred pharmacies via API/Surescripts) | Built for high-volume enterprise brands (custom enterprise pricing with minimums/commitments). |
-| **OpenLoop** | Full white-label platform + clinician network | 50 states (MD, DO, NP) | Pre-integrated partner pharmacy network (BYO not publicly advertised) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
-| **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (direct 1099 NP consults + from ~$500/mo+ via Zivian/Collaborating Docs/GuardianMD, varying by state/specialty), but requires your own MSO/PC legal setup. |
+| **OpenLoop** | Full white-label platform + clinician network | 50 states (MD, DO, NP, PA) | Pre-integrated partner pharmacy network (BYO custom) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
+| **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL; note CA AB 890 103/104 NP & FL autonomous primary-care NP exceptions) | **Yes** (100% control) | Highest margin (direct 1099 NP consults; Zivian from $500/mo with $0 matching fee, GuardianMD from $850/mo, Collaborating Docs quote-based + $500 one-time matching fee), but requires your own MSO/PC legal setup. |
 
 > For the full 9-provider machine-readable comparison (including MyOrbitHealth, DrCare247, Collaborating Docs, GuardianMD, and Zivian Health), see [data/provider-networks.json](data/provider-networks.json).
 
@@ -149,7 +149,7 @@ async function createPatientCheckout(patientId: string, sku: string) {
 - [ ] **Corporate Entity:** Incorporate a US LLC or C-Corp (Delaware/Wyoming) and open a US business bank account.
 - [ ] **Clinical & Pharmacy Rails:** Choose a turnkey platform ([Turbopills](https://www.turbopills.com)) or sign BAAs with a 50-state clinician network (Beluga/MDI) and a licensed 503A/503B pharmacy.
 - [ ] **Payment Processing:** Set up high-risk/telehealth-approved merchant processing (Stripe with LegitScript certification or specialized healthcare processors like NMI/Authorize.net).
-- [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/telehealth brands; no fixed timeline—LegitScript reports 70%–80% certify in under 4 weeks, while complex applications take longer, and certification does not clear unapproved peptides).
+- [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (required for US telemedicine/Rx ads on Google Ads and Meta; TikTok requires prior authorization + regulatory/state licensing proof case-by-case and heavily restricts Rx weight-loss/GLP-1 ads). LegitScript publishes a benchmark of 70%–80% certifying in under 4 weeks, but turnaround is not guaranteed and depends on volume, complexity, and response time; certification does not clear unapproved peptides.
 - [ ] **Storefront & Legal Disclosures:** Publish telehealth informed consent, privacy policy (HIPAA Notice of Privacy Practices), refund policy, and state-specific medical disclaimers.
 - [ ] **Tracking Hygiene:** Audit GTM/analytics to ensure zero PHI leaks into third-party ad pixels.
 
@@ -158,25 +158,25 @@ async function createPatientCheckout(patientId: string, sku: string) {
 ## 7. FAQ & Common Launch Traps
 
 ### How much does it cost to launch a DTC GLP-1 or telehealth brand in the US?
-Turnkey platforms (e.g., [Turbopills](https://www.turbopills.com)) or modular EHR + clinician API stacks typically launch for **$5,000–$30,000** upfront, versus **$50,000–$150,000+** for a custom HIPAA build. Fixed compliance costs include **LegitScript certification** (see below), US LLC formation, and—if forming your own Friendly PC instead of using a clinician network—**$4,500–$9,500+** for single-state MSO/PC legal setup. Variable clinical costs run **$15–$35** per async clinician review ($25–$50 for sync video escalations), plus pharmacy fulfillment and ad spend.
+Turnkey platforms (e.g., [Turbopills](https://www.turbopills.com)) or modular EHR + clinician API stacks typically launch for **$5,000–$30,000** upfront (editorial estimate), versus **$50,000–$150,000+** for a custom HIPAA build. Fixed compliance costs include **LegitScript certification** (see below), US LLC formation, and—if forming your own Friendly PC instead of using a clinician network—**$4,500–$9,500+** (editorial estimate) for single-state MSO/PC legal setup. Variable clinical costs typically run **$15–$35** per async clinician review ($25–$50 for sync video escalations; editorial estimate), plus pharmacy fulfillment and ad spend.
 
 ### Can I hire a doctor or nurse practitioner on Upwork to prescribe for my telehealth brand? (Why not Upwork)
 **No.** Hiring a freelance clinician directly through Upwork or a non-physician LLC fails four US healthcare requirements:
 * **CPOM & Fee-Splitting:** In strict CPOM states (CA, NY, TX, IL), a non-physician LLC cannot employ or pay a clinician (W-2 or 1099) to treat patients or split clinical revenue.
 * **No HIPAA BAA or E-Prescribing:** Upwork does not sign HIPAA BAAs, and e-prescribing requires a Surescripts-validated EHR (plus DEA `21 CFR Part 1311` identity proofing and 2FA for controlled substances).
 * **Malpractice & Tail Exposure:** A freelancer's individual policy does not cover your corporate entity (vicarious liability), often excludes async telehealth, and leaves claims-made tail gaps if they cancel coverage.
-* **Licensing & NP Supervision:** Clinicians must be licensed in the *patient's* state, and NPs in restricted/reduced states (CA, TX, FL) require a formal Collaborative Practice Agreement with a state-licensed physician.
+* **Licensing & NP Supervision:** Clinicians must be licensed in the *patient's* state, and NPs in restricted/reduced states (CA, TX, FL—outside CA AB 890 103/104 NP or FL autonomous primary-care NP pathways) require a formal Collaborative Practice Agreement with a state-licensed physician.
 
 **Alternative:** Plug into a 50-state clinician network API (Section 3) or a turnkey platform like [Turbopills](https://www.turbopills.com), or form a compliant MSO/Friendly PC with entity malpractice coverage.
 
 ### How many state medical licenses do I need to start a US telehealth brand?
-You do not need 50 states on day one. Under US telehealth rules, the prescriber must be licensed where the **patient is physically located** during the visit. Covering the **top 5–6 states** (CA, TX, FL, NY, PA, IL) reaches **~37%–41%** of the US population (US Census 2024–2025). For nationwide coverage without spending 3–6+ months and $4,000–$15,000+ per clinician on IMLC ($700 LOQ + state fees; MDs/DOs only, excludes CA and NY) and manual board applications, use a pre-licensed 50-state clinician network. See [data/us-state-telehealth-rules.json](data/us-state-telehealth-rules.json) for all 51 jurisdictions.
+You do not need 50 states on day one. Under US telehealth rules, the prescriber must be licensed where the **patient is physically located** during the visit. Covering the **top 5–6 states** (CA, TX, FL, NY, PA, IL) reaches **~37.5%–41.0%** of the US population (US Census Vintage 2025). For nationwide coverage without spending an estimated 3–6+ months and $4,000–$15,000+ per clinician on IMLC ($700 LOQ + $100 handling fee + state fees; MDs/DOs only, excludes 9 states including CA and NY) and manual board applications, use a pre-licensed 50-state clinician network. See [data/us-state-telehealth-rules.json](data/us-state-telehealth-rules.json) for all 51 jurisdictions.
 
 ### Can a non-physician founder legally own a telehealth company in the US?
 **Yes.** You own the **commercial layer (MSO / technology vendor)**—brand, storefront, marketing, and non-clinical operations—while a physician-owned **Friendly PC** (yours or a clinician network's) owns clinical care, medical records, and prescribing. MSO fees must reflect Fair Market Value (flat or cost-plus), not percentage-of-revenue splits, to comply with strict CPOM and anti-kickback/fee-splitting rules ([Section 2](#2-legal--compliance-blueprint-us)).
 
 ### Do I need LegitScript certification to run Google, Meta, or TikTok ads for GLP-1s?
-**Yes.** Google Ads, Meta, and TikTok require **LegitScript Healthcare Merchant Certification** for prescription weight-loss and telehealth ad campaigns. Official pricing is **$975** to apply + **$2,150/year** once approved (optional **$2,500** expedited review start); see [Section 6](#6-launch-checklist-zero-to-first-script) for approval timelines and peptide exclusions.
+**Required for Google Ads and Meta; TikTok is case-by-case.** Google Ads and Meta require **LegitScript Healthcare Merchant Certification** for US telemedicine and prescription weight-loss campaigns, while TikTok requires prior authorization plus regulatory/state licensing proof and heavily restricts Rx weight-loss/GLP-1 ads. Official LegitScript pricing is **$975** to apply + **$2,150/year** once approved (optional **$2,500** expedited review guarantees review **starts within 2 business days**, not approval); see [Section 6](#6-launch-checklist-zero-to-first-script) for timeline benchmarks and peptide exclusions.
 
 ### How long does it take to launch a DTC telehealth brand from scratch?
 **1–4 weeks** using turnkey infrastructure (e.g., [Turbopills](https://www.turbopills.com), OpenLoop) with pre-wired intake, 50-state clinician routing, and pharmacy APIs, versus **4–9 months** for a custom HIPAA build, multi-state MSO/PC setup, clinician credentialing, and 503A pharmacy integrations ([Section 4](#4-turnkey-white-label-platforms-vs-custom-build)). Start LegitScript and merchant underwriting in week 1 so they do not bottleneck launch.

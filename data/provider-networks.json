@@ -73,7 +73,7 @@
       "website": "https://www.myorbithealth.com",
       "coverage": "50 states (38+ specialties; 503A/503B partner pharmacies)",
       "stage_fit": "early_to_enterprise",
-      "pricing_model": "Published tiers: Satellite ($997/mo + ~$4.8k–$5k setup), Orbit ($1,997/mo + ~$9.8k–$10k setup, adds REST API/webhooks/SDK), Constellation ($2,997/mo + ~$19.8k–$20k setup); consults from $19.97/visit; 0% Rx markup & 0% revshare",
+      "pricing_model": "Published tiers: Satellite ($997/mo + $5,000 one-time setup), Orbit ($1,997/mo + $10,000 one-time setup, adds REST API/webhooks/SDK), Constellation ($2,997/mo + $20,000 one-time setup); consults from $19.97/visit; 0% Rx markup & 0% revshare",
       "async_vs_sync": "both",
       "own_pharmacy_api": "yes_compliant_byo_and_api",
       "notes": "Full-stack white-label (OrbitOS/OrbitRx) with optional BYO clinicians or BYO LegitScript/Surescripts-compliant pharmacies. Documented REST API and HMAC-SHA256 webhooks on Orbit tier+."
@@ -95,7 +95,7 @@
       "website": "https://www.collaboratingdocs.com",
       "coverage": "50 states (collaborating physicians & medical directors)",
       "stage_fit": "diy_mso_pc_and_solo_nps",
-      "pricing_model": "Custom quote-based (one-time initiation fee + flat month-to-month fee varying by state/specialty; includes physician malpractice for oversight)",
+      "pricing_model": "Quote-based monthly pricing ($500 one-time initiation/matching fee + flat month-to-month fee varying by state, specialty, and chart-review scope; includes physician malpractice for oversight)",
       "async_vs_sync": "not_applicable_supervision_only",
       "own_pharmacy_api": "not_applicable_supervision_only",
       "notes": "Fast NP/PA collaborating physician and medical director matching (most match within ~48h) backed by a 14-day match guarantee or money back. Month-to-month terms."
@@ -106,7 +106,7 @@
       "website": "https://www.guardianmedicaldirection.com",
       "coverage": "50 states (medical directors & collaborating physicians)",
       "stage_fit": "diy_mso_pc_medspas_and_glp1_clinics",
-      "pricing_model": "Custom quote-based monthly subscription (bundles physician oversight + malpractice; optional GuardianMD Connect Good Faith Exams billed per exam)",
+      "pricing_model": "Starts at $850/month (all-inclusive of physician oversight, malpractice insurance, and platform; varies by state, specialty, and virtual vs. in-person; optional GuardianMD Connect Good Faith Exams billed per exam)",
       "async_vs_sync": "not_applicable_supervision_only",
       "own_pharmacy_api": "not_applicable_supervision_only",
       "notes": "Strong medical director and CPOM/MSO-PC focus (MSAs, standing orders, protocols, chart reviews). ~7-day typical matching; includes DocTalk documentation and optional Good Faith Exam service."
