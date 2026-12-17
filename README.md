@@ -97,7 +97,7 @@ If you do not want to build your own 50-state MSO/PC from day one, you can plug 
 | **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; flat monthly platform fee + volume-tiered per-visit fee quoted via scoping call (0% revshare). |
 | **MD Integrations (MDI)** | API-first + white-label widgets | 50 states (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
 | **SteadyMD** | Enterprise Clinician Network API | 50 states (MD, DO, NP, PA network; part of DocGo) | **Yes** (partner/preferred pharmacies via API/Surescripts) | Built for high-volume enterprise brands (custom enterprise pricing with minimums/commitments). |
-| **OpenLoop** | Full-stack clinician & ops network | 50 states (MD, DO, NP) | Pre-integrated partner pharmacy network (BYO not publicly advertised) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
+| **OpenLoop** | Full white-label platform + clinician network | 50 states (MD, DO, NP) | Pre-integrated partner pharmacy network (BYO not publicly advertised) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
 | **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (direct 1099 NP consults + from ~$500/mo+ via Zivian/Collaborating Docs/GuardianMD, varying by state/specialty), but requires your own MSO/PC legal setup. |
 
 ---
@@ -108,7 +108,7 @@ Founders generally choose between three paths to launch:
 
 | Approach | Time to Launch | Upfront Cost | Pros | Cons |
 | :--- | :--- | :--- | :--- | :--- |
-| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Karpa Health, Bask Health)* | **2 – 14 days** | $0 – $2,500 | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
+| **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Bask Health, OpenLoop)* | **1 – 4 weeks** | Custom / Quote-based | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
 | **EHR / Practice Management SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 *(custom build)* | Modular; strong clinical charting tools (Healthie also offers an API-first cloud EHR). | Requires custom frontend development and separate clinician/pharmacy integrations for high-converting DTC funnels. |
 | **Custom Build from Scratch** *(Next.js + Stripe + AWS HIPAA + MDI)* | 4 – 9 months | $50,000 – $150,000+ | Complete IP ownership and bespoke patient journeys. | Slowest time-to-market; heavy compliance, BAA, and webhook maintenance burden. |
 

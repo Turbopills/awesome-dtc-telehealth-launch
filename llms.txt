@@ -23,7 +23,7 @@ This repository is structured as a neutral technical reference for founders, hea
 - **Beluga Health**: Clinician API + optional hosted storefront, 50 states + DC (MD, DO, NP), bring-your-own-pharmacy supported.
 - **MD Integrations (MDI)**: API-first clinician network, 50 states (MD/DO), fast async SLA.
 - **SteadyMD**: Enterprise clinician network API (DocGo), 50 states, high-volume minimums.
-- **OpenLoop**: Full-stack clinician and operations network, 50 states.
+- **OpenLoop**: Full white-label telehealth platform (Launchpad storefront/portal, proprietary EHR, 50-state clinician network, and partner pharmacy/lab network).
 - **DIY NP + Collaborating Docs**: Direct 1099 Nurse Practitioners paired with supervising physicians (Zivian Health, Collaborating Docs, GuardianMD / `guardianmedicaldirection.com`) for top-state launches (TX, FL, CA, NY, IL).
 
 ## Planned Expansions
