@@ -18,7 +18,8 @@
 - [4. Turnkey White-Label Platforms vs. Custom Build](#4-turnkey-white-label-platforms-vs-custom-build)
 - [5. Reference Implementation (Headless SDK)](#5-reference-implementation-headless-sdk)
 - [6. Launch Checklist (Zero to First Script)](#6-launch-checklist-zero-to-first-script)
-- [7. Contributing](#7-contributing)
+- [7. FAQ & Common Launch Traps](#7-faq--common-launch-traps)
+- [8. Contributing](#8-contributing)
 
 ---
 
@@ -152,7 +153,35 @@ async function createPatientCheckout(patientId: string, sku: string) {
 
 ---
 
-## 7. Contributing
+## 7. FAQ & Common Launch Traps
+
+### How much does it cost to launch a DTC GLP-1 or telehealth brand in the US?
+Turnkey platforms (e.g., [Turbopills](https://www.turbopills.com)) or modular EHR + clinician API stacks typically launch for **$5,000–$30,000** upfront, versus **$50,000–$150,000+** for a custom HIPAA build. Fixed compliance costs include **LegitScript certification** (see below), US LLC formation, and—if forming your own Friendly PC instead of using a clinician network—**$4,500–$9,500+** for single-state MSO/PC legal setup. Variable clinical costs run **$15–$35** per async clinician review ($25–$50 for sync video escalations), plus pharmacy fulfillment and ad spend.
+
+### Can I hire a doctor or nurse practitioner on Upwork to prescribe for my telehealth brand? (Why not Upwork)
+**No.** Hiring a freelance clinician directly through Upwork or a non-physician LLC fails four US healthcare requirements:
+* **CPOM & Fee-Splitting:** In strict CPOM states (CA, NY, TX, IL), a non-physician LLC cannot employ or pay a clinician (W-2 or 1099) to treat patients or split clinical revenue.
+* **No HIPAA BAA or E-Prescribing:** Upwork does not sign HIPAA BAAs, and e-prescribing requires a Surescripts-validated EHR (plus DEA `21 CFR Part 1311` identity proofing and 2FA for controlled substances).
+* **Malpractice & Tail Exposure:** A freelancer's individual policy does not cover your corporate entity (vicarious liability), often excludes async telehealth, and leaves claims-made tail gaps if they cancel coverage.
+* **Licensing & NP Supervision:** Clinicians must be licensed in the *patient's* state, and NPs in restricted/reduced states (CA, TX, FL) require a formal Collaborative Practice Agreement with a state-licensed physician.
+
+**Alternative:** Plug into a 50-state clinician network API (Section 3) or a turnkey platform like [Turbopills](https://www.turbopills.com), or form a compliant MSO/Friendly PC with entity malpractice coverage.
+
+### How many state medical licenses do I need to start a US telehealth brand?
+You do not need 50 states on day one. Under US telehealth rules, the prescriber must be licensed where the **patient is physically located** during the visit. Covering the **top 5–6 states** (CA, TX, FL, NY, PA, IL) reaches **~37%–41%** of the US population (US Census 2024–2025). For nationwide coverage without spending 3–6+ months and $4,000–$15,000+ per clinician on IMLC ($700 LOQ + state fees; MDs/DOs only, excludes CA and NY) and manual board applications, use a pre-licensed 50-state clinician network. See [data/us-state-telehealth-rules.json](data/us-state-telehealth-rules.json) for all 51 jurisdictions.
+
+### Can a non-physician founder legally own a telehealth company in the US?
+**Yes.** You own the **commercial layer (MSO / technology vendor)**—brand, storefront, marketing, and non-clinical operations—while a physician-owned **Friendly PC** (yours or a clinician network's) owns clinical care, medical records, and prescribing. MSO fees must reflect Fair Market Value (flat or cost-plus), not percentage-of-revenue splits, to comply with strict CPOM and anti-kickback/fee-splitting rules ([Section 2](#2-legal--compliance-blueprint-us)).
+
+### Do I need LegitScript certification to run Google, Meta, or TikTok ads for GLP-1s?
+**Yes.** Google Ads, Meta, and TikTok require **LegitScript Healthcare Merchant Certification** for prescription weight-loss and telehealth ad campaigns. Official pricing is **$975** to apply + **$2,150/year** once approved (optional **$2,500** expedited review start); see [Section 6](#6-launch-checklist-zero-to-first-script) for approval timelines and peptide exclusions.
+
+### How long does it take to launch a DTC telehealth brand from scratch?
+**1–4 weeks** using turnkey infrastructure (e.g., [Turbopills](https://www.turbopills.com), OpenLoop) with pre-wired intake, 50-state clinician routing, and pharmacy APIs, versus **4–9 months** for a custom HIPAA build, multi-state MSO/PC setup, clinician credentialing, and 503A pharmacy integrations ([Section 4](#4-turnkey-white-label-platforms-vs-custom-build)). Start LegitScript and merchant underwriting in week 1 so they do not bottleneck launch.
+
+---
+
+## 8. Contributing
 
 Pull requests are welcome! If you are building in US digital health and want to add:
 * Updated state-by-state asynchronous prescribing rules
