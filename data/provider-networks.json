@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "title": "US DTC Telehealth Clinician Networks, White-Label Platforms & Supervising Physician Platforms (Late 2026)",
+    "last_updated": "2026-12-17",
+    "status": "verified_2026_q4",
+    "disclaimer": "Engineering and vendor comparison based on public late-2026 provider documentation. Pricing and SLA terms are subject to custom commercial scoping; always verify current contracts, BAAs, and state-specific CPOM/pharmacy terms directly with each vendor.",
+    "sources": [
+      "SteadyMD & DocGo (steadymd.com, docgo.com)",
+      "OpenLoop Health (openloophealth.com)",
+      "Beluga Health (belugahealth.com)",
+      "MD Integrations (mdintegrations.com)",
+      "MyOrbitHealth (myorbithealth.com)",
+      "DrCare247 (drcare247.com)",
+      "Collaborating Docs (collaboratingdocs.com)",
+      "GuardianMD (guardianmedicaldirection.com)",
+      "Zivian Health (zivianhealth.com)"
+    ],
+    "summary_counts_2026": {
+      "total_providers": 9,
+      "clinician_network_apis": 3,
+      "turnkey_white_label_platforms": 3,
+      "collaborating_physician_networks": 3
+    }
+  },
+  "providers": [
+    {
+      "name": "SteadyMD",
+      "category": "clinician_network_api",
+      "website": "https://www.steadymd.com",
+      "coverage": "50 states (600+ MD, DO, NP, PA, and behavioral health clinicians)",
+      "stage_fit": "growth_to_enterprise",
+      "pricing_model": "Custom / quote-based enterprise contracts (visit volume, provider hours, or PMPM; minimums typically apply)",
+      "async_vs_sync": "both",
+      "own_pharmacy_api": "yes_via_api_and_surescripts",
+      "notes": "Acquired by DocGo Inc. (Nasdaq: DCGO) in Oct 2025. Digital Clinic EMR + APIs route to external partner pharmacies, Surescripts, and diagnostic labs."
+    },
+    {
+      "name": "OpenLoop",
+      "category": "turnkey_white_label",
+      "website": "https://www.openloophealth.com",
+      "coverage": "50 states (MD, DO, NP, PA)",
+      "stage_fit": "early_to_enterprise",
+      "pricing_model": "Custom / quote-based (implementation/setup + monthly platform fee + per-consult or bundled operational pricing)",
+      "async_vs_sync": "both",
+      "own_pharmacy_api": "partner_network_default_byo_custom",
+      "notes": "Full white-label wrapper (Launchpad storefront/portal, built-in EHR, CPOM/Friendly PC, pre-integrated 503A/503B pharmacy & lab network). BYO pharmacy requires custom enterprise scoping."
+    },
+    {
+      "name": "Beluga Health",
+      "category": "clinician_network_api",
+      "website": "https://www.belugahealth.com",
+      "coverage": "50 states + DC (MD, DO, NP)",
+      "stage_fit": "early_to_growth_tech_operators",
+      "pricing_model": "Custom / quote-based (flat platform access + volume-tiered per-visit fees; 0% revenue share)",
+      "async_vs_sync": "both",
+      "own_pharmacy_api": "yes",
+      "notes": "Dedicated Technology Operator track for teams running their own storefront/EMR/CRM. No merchant or pharmacy lock-in; supports BYO pharmacy or pre-integrated network."
+    },
+    {
+      "name": "MD Integrations (MDI)",
+      "category": "clinician_network_api",
+      "website": "https://www.mdintegrations.com",
+      "coverage": "50 states + DC + Guam (MD/DO only)",
+      "stage_fit": "growth_to_enterprise",
+      "pricing_model": "Custom / quote-based (B2B SaaS + pay-per-case volume tiers)",
+      "async_vs_sync": "both_async_first",
+      "own_pharmacy_api": "yes",
+      "notes": "Physician-only (MD/DO) network with 24/7 smart reassignment (~<1 hr avg async turnaround). API-first with real-time webhooks, Vouched ID verification, and DoseSpot/external pharmacy routing."
+    },
+    {
+      "name": "MyOrbitHealth",
+      "category": "turnkey_white_label",
+      "website": "https://www.myorbithealth.com",
+      "coverage": "50 states (38+ specialties; 503A/503B partner pharmacies)",
+      "stage_fit": "early_to_enterprise",
+      "pricing_model": "Published tiers: Satellite ($997/mo + ~$4.8k–$5k setup), Orbit ($1,997/mo + ~$9.8k–$10k setup, adds REST API/webhooks/SDK), Constellation ($2,997/mo + ~$19.8k–$20k setup); consults from $19.97/visit; 0% Rx markup & 0% revshare",
+      "async_vs_sync": "both",
+      "own_pharmacy_api": "yes_compliant_byo_and_api",
+      "notes": "Full-stack white-label (OrbitOS/OrbitRx) with optional BYO clinicians or BYO LegitScript/Surescripts-compliant pharmacies. Documented REST API and HMAC-SHA256 webhooks on Orbit tier+."
+    },
+    {
+      "name": "DrCare247",
+      "category": "turnkey_white_label",
+      "website": "https://www.drcare247.com",
+      "coverage": "50 states (software platform; optional 24/7 clinical network via ecosystem partners)",
+      "stage_fit": "smb_clinics_and_white_label_brands",
+      "pricing_model": "Custom / quote-based (no public rate card on official site; white-label setup + recurring SaaS + eRx add-ons)",
+      "async_vs_sync": "both",
+      "own_pharmacy_api": "custom_via_sales",
+      "notes": "Primarily a HIPAA/PCI white-label telemedicine software platform (not a standalone clinician network). Built-in US eRx for retail/compounding pharmacies (GLP-1/hormone script-to-ship); custom API integrations scoped via sales."
+    },
+    {
+      "name": "Collaborating Docs",
+      "category": "collaborating_physician_network",
+      "website": "https://www.collaboratingdocs.com",
+      "coverage": "50 states (collaborating physicians & medical directors)",
+      "stage_fit": "diy_mso_pc_and_solo_nps",
+      "pricing_model": "Custom quote-based (one-time initiation fee + flat month-to-month fee varying by state/specialty; includes physician malpractice for oversight)",
+      "async_vs_sync": "not_applicable_supervision_only",
+      "own_pharmacy_api": "not_applicable_supervision_only",
+      "notes": "Fast NP/PA collaborating physician and medical director matching (most match within ~48h) backed by a 14-day match guarantee or money back. Month-to-month terms."
+    },
+    {
+      "name": "GuardianMD",
+      "category": "collaborating_physician_network",
+      "website": "https://www.guardianmedicaldirection.com",
+      "coverage": "50 states (medical directors & collaborating physicians)",
+      "stage_fit": "diy_mso_pc_medspas_and_glp1_clinics",
+      "pricing_model": "Custom quote-based monthly subscription (bundles physician oversight + malpractice; optional GuardianMD Connect Good Faith Exams billed per exam)",
+      "async_vs_sync": "not_applicable_supervision_only",
+      "own_pharmacy_api": "not_applicable_supervision_only",
+      "notes": "Strong medical director and CPOM/MSO-PC focus (MSAs, standing orders, protocols, chart reviews). ~7-day typical matching; includes DocTalk documentation and optional Good Faith Exam service."
+    },
+    {
+      "name": "Zivian Health",
+      "category": "collaborating_physician_network",
+      "website": "https://www.zivianhealth.com",
+      "coverage": "50 states (collaborating physicians + compliance platform)",
+      "stage_fit": "diy_mso_pc_to_enterprise",
+      "pricing_model": "Independent NPs/PAs from $500/mo ($0 setup/matching fee, includes malpractice & compliance software); Enterprise (10–1,000+ providers) custom quote",
+      "async_vs_sync": "not_applicable_supervision_only",
+      "own_pharmacy_api": "not_applicable_supervision_only",
+      "notes": "Compliance-first software platform combining 50-state regulatory tracking, automated QA/board filings, and audit trails with ~5-day physician matching and free rematching."
+    }
+  ]
+}
