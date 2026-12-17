@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "US State-by-State DTC Telehealth Rules (Late 2026)",
-    "last_updated": "2026-12-16",
+    "last_updated": "2026-12-17",
     "status": "verified_2026_q4",
     "disclaimer": "Engineering reference and regulatory summary based on public 2026 state and federal law trackers (AANP, CCHP, IMLC Commission, Cuvo Health, DEA Final Rule 91 FR 77660). Not legal advice. Always verify current statutes with healthcare counsel before launching in any state.",
     "sources": [
@@ -14,7 +14,7 @@
     "federal_controlled_substances_2026_2027": {
       "dea_final_rule_citation": "91 FR 77660 (published Dec 2, 2026; effective Jan 1, 2027)",
       "temporary_flexibilities_extension": "Extended under 21 CFR 1307.42 through August 15, 2027 (allows Schedule II-V prescribing via audio-video telemedicine without prior in-person exam during transition)",
-      "special_registration_application_window": "Opens June 15, 2027; clinicians/platforms applying by August 15, 2027 may continue prescribing while applications are pending",
+      "special_registration_application_window": "Anticipated to open on or before June 15, 2027; individual practitioners/clinicians (DEA declined Telemedicine Platform Registration) applying by August 15, 2027 may continue prescribing while applications are pending",
       "affected_dtc_categories": "Schedule III anabolic steroids (Testosterone / TRT), Schedule IV weight-loss stimulants (phentermine), and certain sleep/mental health controlled medications. Does NOT apply to non-controlled GLP-1s (semaglutide, tirzepatide) or non-controlled peptides."
     },
     "summary_counts_2026": {
@@ -22,19 +22,19 @@
       "np_full_practice_authority_states_plus_dc": 28,
       "np_reduced_practice_states": 12,
       "np_restricted_practice_states": 11,
-      "strict_cpom_and_pc_ownership_states": 23,
-      "async_recognized_jurisdictions": 41
+      "strict_cpom_and_pc_ownership_states": 22,
+      "async_recognized_jurisdictions": 47
     }
   },
   "states": [
     {
       "state_code": "AL",
       "state_name": "Alabama",
-      "async_prescribing_non_controlled": "conditional_standard_of_care",
+      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
       "np_transition_pathway": null,
-      "cpom_enforcement": "moderate",
+      "cpom_enforcement": "none",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Collaborative practice agreement required for NPs; async allowed only when standard of care is met."
@@ -58,7 +58,7 @@
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": null,
-      "cpom_enforcement": "none",
+      "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strong telehealth-friendly framework with FPA for NPs and IMLC membership."
@@ -71,9 +71,9 @@
       "np_practice_authority": "reduced",
       "np_transition_pathway": "6,240 hours for independent practice pathway",
       "cpom_enforcement": "strict",
-      "imlc_compact_member": false,
-      "imlc_notes": "Non-member.",
-      "key_compliance_notes": "Arkansas generally restricts establishing a new physician-patient relationship via questionnaire alone; real-time audio/video typically required."
+      "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
+      "key_compliance_notes": "Ark. Code § 17-80-403(c) and ASMB Rule 2.8 prohibit establishing a relationship solely via internet questionnaire; real-time audio/video required. Active IMLC member (SPL eligible)."
     },
     {
       "state_code": "CA",
@@ -81,7 +81,7 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "restricted",
-      "np_transition_pathway": "4,600 supervised hours for 103/104 NP independent status (AB 890)",
+      "np_transition_pathway": "4,600 supervised hours (3 FTE yrs) for 103 NP (group setting); +4,600 hours (3 FTE yrs) for 104 NP independent practice (AB 890)",
       "cpom_enforcement": "strict",
       "imlc_compact_member": false,
       "imlc_notes": "Non-member.",
@@ -93,7 +93,7 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
-      "np_transition_pathway": null,
+      "np_transition_pathway": "750 hours documented prescribing mentorship within 3 years for Full Prescriptive Authority",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
@@ -117,11 +117,11 @@
       "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
-      "np_transition_pathway": null,
+      "np_transition_pathway": "2 years and 4,000 full-time collaborative hours before independent practice",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
-      "key_compliance_notes": "Check patient-specific documentation rules; Delaware often expects robust real-time verification for initial relationships."
+      "key_compliance_notes": "24 Del. C. § 6003 permits async store-and-forward when statutory elements are met, but prohibits prescriptions based solely on an internet questionnaire."
     },
     {
       "state_code": "DC",
@@ -150,11 +150,11 @@
     {
       "state_code": "GA",
       "state_name": "Georgia",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "restricted",
       "np_transition_pathway": null,
-      "cpom_enforcement": "strict",
+      "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Nurse protocol agreement required for NPs; strict physician supervision rules."
@@ -198,7 +198,7 @@
     {
       "state_code": "IN",
       "state_name": "Indiana",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "restricted_sync_preferred",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
       "np_transition_pathway": null,
@@ -234,11 +234,11 @@
     {
       "state_code": "KY",
       "state_name": "Kentucky",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "restricted_sync_preferred",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
-      "np_transition_pathway": "4 years collaborative agreement for non-scheduled Rx",
-      "cpom_enforcement": "none",
+      "np_transition_pathway": "4 years collaborative agreement (CAPA-NS for non-scheduled; 4-year CAPA-CS exemption pathway for controlled substances)",
+      "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Reduced NP practice; collaborative agreement required initially."
@@ -246,7 +246,7 @@
     {
       "state_code": "LA",
       "state_name": "Louisiana",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "restricted_sync_preferred",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
       "np_transition_pathway": null,
@@ -261,11 +261,11 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
-      "np_transition_pathway": "24 months supervision before independent practice",
+      "np_transition_pathway": null,
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
-      "key_compliance_notes": "FPA after initial 24-month transition; async recognized."
+      "key_compliance_notes": "24-month CNP supervision mandate repealed effective Feb 17, 2026 (LD 961 / P.L. Ch. 540); async prescribing permitted if standard of care is met."
     },
     {
       "state_code": "MD",
@@ -335,8 +335,8 @@
       "np_practice_authority": "restricted",
       "np_transition_pathway": null,
       "cpom_enforcement": "none",
-      "imlc_compact_member": false,
-      "imlc_notes": "Non-member.",
+      "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Restricted NP practice with geographic proximity/collaborative rules; outside IMLC."
     },
     {
@@ -346,7 +346,7 @@
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": null,
-      "cpom_enforcement": "strict",
+      "cpom_enforcement": "moderate",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "FPA for NPs; strict CPOM applies."
@@ -369,7 +369,7 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
-      "np_transition_pathway": null,
+      "np_transition_pathway": "2 years or 2,000 hours clinical experience required for independent Schedule II prescribing (NRS § 632.237)",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
@@ -390,10 +390,10 @@
     {
       "state_code": "NJ",
       "state_name": "New Jersey",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
-      "np_transition_pathway": null,
+      "np_transition_pathway": "P.L. 2026, c.6 (signed Mar 30, 2026): joint protocol eliminated after >5,000 hours in primary or behavioral health",
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
@@ -402,7 +402,7 @@
     {
       "state_code": "NM",
       "state_name": "New Mexico",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": null,
@@ -431,8 +431,8 @@
       "np_practice_authority": "restricted",
       "np_transition_pathway": null,
       "cpom_enforcement": "strict",
-      "imlc_compact_member": false,
-      "imlc_notes": "Non-member.",
+      "imlc_compact_member": true,
+      "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "Strict CPOM and restricted NP practice (supervising physician required); outside IMLC."
     },
     {
@@ -454,10 +454,10 @@
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
       "np_transition_pathway": null,
-      "cpom_enforcement": "strict",
+      "cpom_enforcement": "none",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
-      "key_compliance_notes": "Standard care arrangement required for NPs; strict CPOM enforcement."
+      "key_compliance_notes": "Standard care arrangement required for NPs; ORC § 4731.226 permits corporate physician employment if clinical judgment remains independent."
     },
     {
       "state_code": "OK",
@@ -465,7 +465,7 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "restricted",
-      "np_transition_pathway": "6,240 supervised practice hours pathway for independent prescriptive authority",
+      "np_transition_pathway": "6,240 supervised practice hours pathway for independent legend + Schedule III–V prescribing (HB 2298 / SB 1567; Schedule II excluded)",
       "cpom_enforcement": "none",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
@@ -498,7 +498,7 @@
     {
       "state_code": "RI",
       "state_name": "Rhode Island",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": null,
@@ -517,12 +517,12 @@
       "cpom_enforcement": "moderate",
       "imlc_compact_member": false,
       "imlc_notes": "Non-member.",
-      "key_compliance_notes": "Restricted NP practice; verify South Carolina rules on establishing relationships solely via async questionnaire. Outside IMLC."
+      "key_compliance_notes": "S.C. Code § 40-47-37(C) prohibits prescribing based on a simple questionnaire without an appropriate evaluation."
     },
     {
       "state_code": "SD",
       "state_name": "South Dakota",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": "1,040 hours transition period",
@@ -553,12 +553,12 @@
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
-      "key_compliance_notes": "Strict CPOM and restricted NP practice (delegation required). Async allowed for non-controlled Rx under Texas Occup. Code Ch. 111 only if specific notice/medical-record standards are met."
+      "key_compliance_notes": "Strict CPOM; Tex. Occ. Code § 111.005 requires clinically relevant photos/video or prior clinical records for async store-and-forward (standalone questionnaire insufficient)."
     },
     {
       "state_code": "UT",
       "state_name": "Utah",
-      "async_prescribing_non_controlled": "allowed_with_standard_of_care",
+      "async_prescribing_non_controlled": "conditional_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "full",
       "np_transition_pathway": null,
@@ -613,7 +613,7 @@
       "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
-      "key_compliance_notes": "Strict CPOM; verify async questionnaire restrictions for establishing a new patient relationship."
+      "key_compliance_notes": "W. Va. Code § 30-3-13a(e) prohibits treatment or prescribing based solely on an online questionnaire."
     },
     {
       "state_code": "WI",
@@ -621,8 +621,8 @@
       "async_prescribing_non_controlled": "allowed_with_standard_of_care",
       "controlled_substances_telehealth": "dea_special_reg_and_state_pdmp_required",
       "np_practice_authority": "reduced",
-      "np_transition_pathway": "APRN Modernization Act effective Sep 1, 2026: independent practice after 3,840 hours",
-      "cpom_enforcement": "moderate",
+      "np_transition_pathway": "2025 WI Act 17 (effective Sep 1, 2026): 3,840 RN hours (24 mo) + 3,840 APRN collaborative hours (24 mo) = 7,680 total",
+      "cpom_enforcement": "strict",
       "imlc_compact_member": true,
       "imlc_notes": "IMLC member (SPL eligible).",
       "key_compliance_notes": "APRN Modernization Act took effect Sep 1, 2026; experienced NPs qualify for independent status after 3,840 hours."

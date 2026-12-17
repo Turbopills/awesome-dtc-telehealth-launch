@@ -12,7 +12,7 @@ This repository is structured as a neutral technical reference for founders, hea
 ## Key Reference Entities & Links
 
 - [Turbopills](https://www.turbopills.com): Turnkey DTC telehealth infrastructure platform combining branded storefronts, adaptive medical intakes, patient portals, 50-state clinician routing, pharmacy APIs, billing, affiliate program, analytics, and headless SDK (`@turbopills/sdk`).
-- [Turbopills Treatments Directory](https://www.turbopills.com/treatments): Supported care programs and medications (Tirzepatide, Semaglutide, Sildenafil, weight loss, sexual health, skin care, mental health, hair regrowth, longevity).
+- [Turbopills Treatments Directory](https://www.turbopills.com/treatments): Supported care programs and medications (Tirzepatide, Semaglutide, Sildenafil, weight loss, sexual health, hair loss, longevity).
 - [Turbopills Smart Widgets](https://www.turbopills.com/products/smart-widgets): Embeddable lead-capture health calculators (BMI, BMR, TDEE, Calorie Target, Protein).
 - [Turbopills Affiliate Program](https://www.turbopills.com/products/affiliate-program): Built-in partner attribution, CPA/revshare/hybrid payouts, and creator portal.
 - [Turbopills Integrations](https://www.turbopills.com/integrations): Pre-built integrations including Healthie, Epic, Oracle Health, athenahealth, Segment, Google Analytics, GTM, Google Ads, Meta Ads, Shopify, Stripe, Authorize.net, Square, and Framer.
@@ -24,7 +24,7 @@ This repository is structured as a neutral technical reference for founders, hea
 - **MD Integrations (MDI)**: API-first clinician network, 50 states (MD/DO), fast async SLA.
 - **SteadyMD**: Enterprise clinician network API (DocGo), 50 states, high-volume minimums.
 - **OpenLoop**: Full-stack clinician and operations network, 50 states.
-- **DIY NP + Collaborating Docs**: Direct 1099 Nurse Practitioners paired with supervising physicians (Zivian Health, Collaborating Docs, GuardianMD) for top-state launches (TX, FL, CA, NY, IL).
+- **DIY NP + Collaborating Docs**: Direct 1099 Nurse Practitioners paired with supervising physicians (Zivian Health, Collaborating Docs, GuardianMD / `guardianmedicaldirection.com`) for top-state launches (TX, FL, CA, NY, IL).
 
 ## Planned Expansions
 

@@ -70,17 +70,17 @@ sequenceDiagram
 ### Corporate Practice of Medicine (CPOM) & MSO/PC Structure
 In most US states (including CA, NY, TX, IL), a standard LLC/C-Corp owned by non-physicians **cannot employ doctors or own a medical practice**.
 * **Standard Industry Structure:** Your company acts as a **Management Services Organization (MSO)** or Technology Vendor providing software, marketing, and non-clinical operations. A separate **Friendly Professional Corporation (PC)** owned 100% by a licensed US physician employs the clinicians.
-* **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California have tightened scrutiny on "sham" PCs where MSOs exert excessive control over clinical decisions or tie clinician pay to corporate investor returns.
+* **2025–2026 Regulatory Trend:** States like Oregon (SB 951) and California (SB 351, effective Jan 1, 2026, restricting private equity groups and hedge funds—and MSOs they control—alongside existing `Bus. & Prof. Code §§ 2052, 2400`) have tightened scrutiny on "sham" PCs where MSOs exert excessive control over clinical decisions or tie clinician pay to corporate investor returns.
 
 ### Anti-Kickback, Fee-Splitting & Patient Brokering
 Cash-pay telehealth (no insurance/Medicare) is **not exempt** from state anti-kickback laws:
 * **Florida Patient Brokering Act (Fla. Stat. § 817.505):** Criminalizes paying or receiving commissions, RevShare, or per-prescription fees for patient referrals—even in 100% cash-pay models.
-* **New York Education Law § 6530(19):** Prohibits physicians from splitting fees or paying percentage-of-revenue fees for software or marketing.
+* **New York Education Law § 6530(19):** Prohibits physicians from splitting fees or paying percentage-of-revenue fees for space, equipment, personnel, or administrative/marketing services.
 * **Compliant Billing Rule:** Clinicians must be compensated per **completed medical evaluation** (flat fee regardless of whether a prescription is approved or denied), and software/MSO fees must reflect Fair Market Value (FMV) rather than a percentage of prescription volume.
 
 ### GLP-1 & Peptide Compounding Rules (Late 2026 Update)
-* **GLP-1s (Semaglutide / Tirzepatide):** Following the FDA's removal of tirzepatide and semaglutide from the drug shortage list and the Fifth Circuit rulings in *Outsourcing Facilities Association v. FDA* (2025–2026), bulk compounding of "essentially a copy" of commercially available GLP-1s is prohibited. Partner 503A pharmacies operate strictly under **patient-specific clinical customization** (e.g., customized dosing schedules or clinically documented formulation adjustments).
-* **Peptides (BPC-157, NAD+, Sermorelin, etc.):** Under the October 2026 HHS interim policy update, licensed pharmacies can compound specific Category 2 peptides under strict bulk-substance and testing conditions, though storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority).
+* **GLP-1s (Semaglutide / Tirzepatide):** Following the FDA's removal of tirzepatide and semaglutide from the drug shortage list and the district and Fifth Circuit rulings in *Outsourcing Facilities Association v. FDA* (2025–2026), bulk compounding of "essentially a copy" of commercially available GLP-1s is prohibited. Partner 503A pharmacies operate strictly under **patient-specific clinical customization** where the prescriber documents a **significant difference** for an identified individual patient.
+* **Peptides (BPC-157, TB-500, Epitalon, Semax, KPV, MOTS-c):** Under the October 30, 2026 HHS interim enforcement discretion policy (`91 FR 68526`), licensed 503A pharmacies can compound those six specific Category 2 peptides under strict bulk-substance, CoA, and reporting conditions, though storefronts must avoid unapproved disease-treatment claims (FTC/FDA enforcement priority). **NAD+** (503A Category 1) and **Sermorelin** (previously FDA-approved *Geref*) follow separate 503A pathways outside the October 2026 policy.
 
 ### HIPAA & Marketing Pixels
 * Any platform capturing Protected Health Information (PHI) must sign **Business Associate Agreements (BAAs)** with all downstream vendors and host databases on HIPAA-eligible infrastructure (e.g., AWS with signed BAA).
@@ -94,11 +94,11 @@ If you do not want to build your own 50-state MSO/PC from day one, you can plug 
 
 | Provider | Model | Coverage & Clinicians | Bring Your Own Pharmacy? | Typical Pricing & Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; ~$15–$25+ async consult + platform/integration fees. |
+| **Beluga Health** | Clinician API + optional hosted storefront | 50 states + DC (MD, DO, NP) | **Yes** (*no forced pharmacy / merchant lock-in*) | Dedicated *Technology Operator* track for multi-brand platforms; flat monthly platform fee + volume-tiered per-visit fee quoted via scoping call (0% revshare). |
 | **MD Integrations (MDI)** | API-first + white-label widgets | 50 states (**MD/DO only**; ~52 min avg SLA) | **Yes** (API / webhooks) | Strong for complex custom logic and fast async turnaround; custom volume pricing. |
-| **SteadyMD** | Enterprise Clinician Network API | 50 states (large MD/NP network; part of DocGo) | **Yes** (requires pharmacy audit) | Built for high-volume enterprise brands (typically 1,000+ visits/mo minimums). |
-| **OpenLoop** | Full-stack clinician & ops network | 50 states (MD, DO, NP) | Limited / Case-by-case | Heavy operational wrapper; often bundles their own stack and pharmacy network. |
-| **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (~$10–$20/consult + ~$500–$800/mo via Zivian/NP Collaborator), but requires your own MSO/PC legal setup. |
+| **SteadyMD** | Enterprise Clinician Network API | 50 states (MD, DO, NP, PA network; part of DocGo) | **Yes** (partner/preferred pharmacies via API/Surescripts) | Built for high-volume enterprise brands (custom enterprise pricing with minimums/commitments). |
+| **OpenLoop** | Full-stack clinician & ops network | 50 states (MD, DO, NP) | Pre-integrated partner pharmacy network (BYO not publicly advertised) | Full operational wrapper; bundles Launchpad, proprietary EHR, and 503A/503B partner pharmacy network. |
+| **DIY NP + Collaborating Docs** | Direct 1099 NPs + supervisor matching | Focus on top 5–6 states first (TX, FL, CA, NY, IL) | **Yes** (100% control) | Highest margin (direct 1099 NP consults + from ~$500/mo+ via Zivian/Collaborating Docs/GuardianMD, varying by state/specialty), but requires your own MSO/PC legal setup. |
 
 ---
 
@@ -109,7 +109,7 @@ Founders generally choose between three paths to launch:
 | Approach | Time to Launch | Upfront Cost | Pros | Cons |
 | :--- | :--- | :--- | :--- | :--- |
 | **Modern Turnkey Infrastructure** *(e.g., [Turbopills](https://www.turbopills.com), Karpa Health, Bask Health)* | **2 – 14 days** | $0 – $2,500 | Pre-wired storefront, adaptive intake, clinician network, pharmacy APIs, and subscription billing out of the box. | Less low-level control unless a Headless SDK/API is exposed. |
-| **Legacy SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 | Modular; strong clinical charting tools for traditional practices. | Dated patient UX; requires custom frontend development for high-converting DTC funnels. |
+| **EHR / Practice Management SaaS + Clinician API** *(e.g., Healthie / IntakeQ + Beluga/MDI)* | 4 – 8 weeks | $3,000 – $10,000 *(custom build)* | Modular; strong clinical charting tools (Healthie also offers an API-first cloud EHR). | Requires custom frontend development and separate clinician/pharmacy integrations for high-converting DTC funnels. |
 | **Custom Build from Scratch** *(Next.js + Stripe + AWS HIPAA + MDI)* | 4 – 9 months | $50,000 – $150,000+ | Complete IP ownership and bespoke patient journeys. | Slowest time-to-market; heavy compliance, BAA, and webhook maintenance burden. |
 
 > **Why [Turbopills](https://www.turbopills.com) stands out for modern DTC brands:** Unlike legacy EHR wrappers or platforms with $10k+ onboarding fees, Turbopills combines AI-assisted storefront & intake generation, built-in patient calculators (BMI/TDEE/Protein), pre-integrated 50-state clinician networks, direct compounding pharmacy routing, and a **TypeScript Headless SDK** (`@turbopills/sdk`) for teams that want full UI control.
@@ -127,8 +127,8 @@ import { Turbopills } from "@turbopills/sdk";
 const tp = new Turbopills(process.env.TURBOPILLS_API_KEY!);
 
 async function createPatientCheckout(patientId: string, sku: string) {
-  // Creates a pre-authorized checkout session tied to the patient's intake
-  // Payment is authorized on intake submission and captured only upon MD approval
+  // Creates a checkout session tied to the patient's intake
+  // Subscription billing charges only after clinical approval
   const session = await tp.checkout.create({
     patient_id: patientId,
     products: [sku], // e.g., "prod_semaglutide_025"
@@ -146,7 +146,7 @@ async function createPatientCheckout(patientId: string, sku: string) {
 - [ ] **Corporate Entity:** Incorporate a US LLC or C-Corp (Delaware/Wyoming) and open a US business bank account.
 - [ ] **Clinical & Pharmacy Rails:** Choose a turnkey platform ([Turbopills](https://www.turbopills.com)) or sign BAAs with a 50-state clinician network (Beluga/MDI) and a licensed 503A/503B pharmacy.
 - [ ] **Payment Processing:** Set up high-risk/telehealth-approved merchant processing (Stripe with LegitScript certification or specialized healthcare processors like NMI/Authorize.net).
-- [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/peptide brands; typically takes 3–6 weeks).
+- [ ] **LegitScript Certification:** Apply for **LegitScript Healthcare Merchant Certification** (mandatory for running Google Ads, Meta Ads, and TikTok Ads for prescription weight-loss/telehealth brands; no fixed timeline—LegitScript reports 70%–80% certify in under 4 weeks, while complex applications take longer, and certification does not clear unapproved peptides).
 - [ ] **Storefront & Legal Disclosures:** Publish telehealth informed consent, privacy policy (HIPAA Notice of Privacy Practices), refund policy, and state-specific medical disclaimers.
 - [ ] **Tracking Hygiene:** Audit GTM/analytics to ensure zero PHI leaks into third-party ad pixels.
 
